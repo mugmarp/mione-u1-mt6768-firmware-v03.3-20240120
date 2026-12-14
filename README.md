@@ -143,6 +143,42 @@ sha256sum boot.img
 
 ---
 
+## Checksums (CRC32 from Factory `Checksum.ini`)
+
+**Format:** CRC32 (hex) as provided by MediaTek SP Flash Tool v5.2052.00  
+**Scope:** A-slot partitions only (factory default). B-slot images (`boot-debug.img`, `lk`, etc.) have **no factory checksums**.
+
+### Verification Commands
+
+```bash
+# CRC32 (matches Checksum.ini format)
+crc32 preloader_k69v1_64_k419.bin    # → D738
+crc32 vbmeta.img                     # → E9A1
+crc32 vbmeta_system.img              # → 732F
+crc32 vbmeta_vendor.img              # → FFB5
+crc32 md1img.img                     # → 62C8
+crc32 spmfw.img                      # → 54AD
+crc32 scp.img                        # → 3377
+crc32 sspm.img                       # → 0CBE
+crc32 gz.img                         # → 3897
+crc32 lk.img                         # → 90FD
+crc32 boot.img                       # → B1FB
+crc32 dtbo.img                       # → 3A39
+crc32 tee.img                        # → D627
+crc32 logo.bin                       # → CE9B
+crc32 userdata.img                   # → 06F2
+crc32 super.img                      # → 5454 (external file)
+
+# SHA256 (for stronger verification)
+sha256sum preloader_k69v1_64_k419.bin
+sha256sum boot.img
+# etc.
+```
+
+**Note:** Only A-slot partitions have factory CRC32s. B-slot files (`boot-debug.img`, `lk` second file, etc.) must be verified by SHA256 against a known-good source.
+
+---
+
 ## Flashing Instructions
 
 ### Method 1: SP Flash Tool (Factory Images)
@@ -232,8 +268,7 @@ This dumps **ALL partitions** including missing ones (proinfo, nvram, nvdata, nv
 
 ---
 
-## Sources
+## References
 
-- Factory firmware dump: local backup
-- MTK client: https://github.com/bkerler/mtkclient
+- MTK Client: https://github.com/bkerler/mtkclient
 - SP Flash Tool: MediaTek official
