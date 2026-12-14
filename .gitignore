@@ -1,0 +1,21 @@
+# Large binary files - use Git LFS
+*.img
+*.bin
+*.elf
+*.EDB
+*.bin
+
+# System files
+.DS_Store
+Thumbs.db
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+*.egg-info/
+
+# IDE
+.vscode/
+.idea/
+*.swp
