@@ -1,9 +1,8 @@
-# Large binary files - use Git LFS
-*.img
-*.bin
-*.elf
+# Large firmware blobs — store externally (exceed Git/GitHub limits)
+super.img
+vmlinux
 *.EDB
-*.bin
+*.elf
 
 # System files
 .DS_Store
