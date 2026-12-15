@@ -58,10 +58,10 @@ Do not redistribute commercially. Respect MediaTek's and Mione's intellectual pr
 
 | File | Size | Location | CRC32 |
 |------|------|----------|-------|
-| `super.img` | 5 GB | Store externally (Google Drive / local backup) | `0x5454` |
-| `vmlinux` | 300 MB | Store externally (Google Drive / local backup) | N/A |
+| `super.img` | 4.75 GB | [Google Drive](https://drive.google.com/drive/folders/1VPD7-xCtPLbOV-DWXMMcovXR1gyVf1QG?usp=drive_link) | `0x5454` |
+| `vmlinux` | 298.5 MB | [Google Drive](https://drive.google.com/drive/folders/1VPD7-xCtPLbOV-DWXMMcovXR1gyVf1QG?usp=drive_link) | N/A |
 
-**These are excluded from Git** (see `.gitignore`). Store them separately and update this README with their location.
+**These are excluded from Git** (see `.gitignore`). Download from Google Drive above.
 
 ---
 
@@ -259,12 +259,10 @@ This dumps **ALL partitions** including missing ones (proinfo, nvram, nvdata, nv
 
 ## External File Storage
 
-**Update this section with actual locations:**
-
 | File | Size | Stored At |
 |------|------|-----------|
-| `super.img` | 5 GB | [Google Drive link / local path] |
-| `vmlinux` | 300 MB | [Google Drive link / local path] |
+| `super.img` | 4.75 GB | [Google Drive](https://drive.google.com/drive/folders/1VPD7-xCtPLbOV-DWXMMcovXR1gyVf1QG?usp=drive_link) |
+| `vmlinux` | 298.5 MB | [Google Drive](https://drive.google.com/drive/folders/1VPD7-xCtPLbOV-DWXMMcovXR1gyVf1QG?usp=drive_link) |
 
 ---
 
