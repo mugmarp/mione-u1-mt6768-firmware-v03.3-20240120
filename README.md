@@ -21,6 +21,7 @@ Do not redistribute commercially. Respect MediaTek's and Mione's intellectual pr
 
 ## Repository Structure
 
+### Factory Firmware (Sparse Images — In Git)
 ```
 .
 ├── README.md                      # This file
@@ -43,13 +44,55 @@ Do not redistribute commercially. Respect MediaTek's and Mione's intellectual pr
 ├── md1img.img                     # Modem firmware A-slot (48 MB) — CRC32: 0x62C8
 ├── gz.img                         # GZ partition A-slot (2.7 MB) — CRC32: 0x3897
 ├── logo.bin                       # Boot logo (1.6 MB) — CRC32: 0xCE9B
-├── userdata.img                   # User data (12 MB) — CRC32: 0x06F2
+├── userdata.img                   # User data (12 MB sparse) — CRC32: 0x06F2
 ├── database/                      # Modem calibration databases (no factory checksum)
 ├── googlekey/                     # AVB/DRM keys (no factory checksum)
 ├── modem_bin/                     # Modem debug ELF + DBs (no factory checksum)
 ├── super.img                      # ⚠️ EXTERNAL — Dynamic partitions (5 GB) — CRC32: 0x5454
 ├── vmlinux                        # ⚠️ EXTERNAL — Kernel debug symbols (300 MB)
-└── mtk-client-dumps/              # (Optional) MTK client partition dumps
+└── mtk-client-dumps/              # MTK client full partition dumps (see below)
+```
+
+### MTK Client Full Partition Dumps (Not in Git — Stored Separately)
+```
+mtk-client-dumps/
+├── proinfo.bin                    # 3 MB — IMEI, MAC, SN (CRITICAL)
+├── nvcfg.bin                      # 32 MB — Modem config
+├── nvdata.bin                     # 64 MB — Modem data
+├── nvram.bin                      # 64 MB — Calibration (CRITICAL)
+├── persist.bin                    # 48 MB — Sensor/Modem
+├── protect1.bin                   # 8 MB — DRM keys (CRITICAL)
+├── protect2.bin                   # 8.4 MB — DRM keys (CRITICAL)
+├── seccfg.bin                     # 8 MB — Security config
+├── frp.bin                        # 1 MB — Factory reset protection
+├── sec1.bin                       # 2 MB — Security
+├── otp.bin                        # 44 MB — OTP
+├── md_udc.bin                     # 23 MB — Modem
+├── metadata.bin                   # 32 MB — Metadata
+├── expdb.bin                      # 20 MB
+├── boot_para.bin                  # 26 MB
+├── flashinfo.bin                  # 16 MB
+├── misc.bin                       # 512 KB
+├── para.bin                       # 512 KB
+├── gpt.bin / gpt_backup.bin       # GPT tables
+├── hwparam.json                   # Hardware params
+└── All A/B slot partitions (complete):
+    ├── vbmeta_a.bin, vbmeta_b.bin
+    ├── vbmeta_system_a.bin, vbmeta_system_b.bin
+    ├── vbmeta_vendor_a.bin, vbmeta_vendor_b.bin
+    ├── boot_a.bin, boot_b.bin
+    ├── dtbo_a.bin, dtbo_b.bin
+    ├── tee_a.bin, tee_b.bin
+    ├── scp_a.bin, scp_b.bin
+    ├── sspm_a.bin, sspm_b.bin
+    ├── spmfw_a.bin, spmfw_b.bin
+    ├── md1img_a.bin, md1img_b.bin
+    ├── lk_a.bin, lk_b.bin
+    ├── gz_a.bin, gz_b.bin
+    ├── vendor_boot_a.bin, vendor_boot_b.bin
+    ├── init_boot_a.bin, init_boot_b.bin
+    ├── dtbo_a.bin, dtbo_b.bin
+    └── logo.bin
 ```
 
 ---
@@ -101,52 +144,70 @@ sha256sum boot.img
 
 ---
 
-## Partition Map (from Scatter)
+## Partition Map (from Scatter — 52 Partitions)
 
-| Partition | Slot | File in Repo | Size | In Git | Factory CRC32 | Critical |
-|-----------|------|--------------|------|--------|---------------|----------|
-| preloader | — | `preloader_k69v1_64_k419.bin` | 512 KB | ✅ | `0xD738` | Bootloader |
-| pgpt | — | (GPT, not a file) | 32 KB | — | — | Partition table |
-| proinfo | — | **MISSING** | 3 MB | — | — | **IMEI, MAC, SN** |
-| misc | — | (none) | 512 KB | — | — | Misc |
-| nvcfg | — | **MISSING** | 32 MB | — | — | Modem config |
-| nvdata | — | **MISSING** | 64 MB | — | — | Modem data |
-| nvram | — | **MISSING** | 64 MB | — | — | **Calibration** |
-| persist | — | **MISSING** | 48 MB | — | — | Sensor/Modem |
-| protect1 | — | **MISSING** | 8 MB | — | — | DRM keys |
-| protect2 | — | **MISSING** | 8 MB | — | — | DRM keys |
-| lk | A | `lk.img` | 1.1 MB | ✅ | `0x90FD` | Little Kernel |
-| lk | B | `lk` | 4.7 MB | ✅ | — | Little Kernel |
-| boot | A | `boot.img` | 32 MB | ✅ | `0xB1FB` | Kernel |
-| boot | B | `boot-debug.img` | 32 MB | ✅ | — | Kernel |
-| dtbo | A/B | `dtbo.img` | 8 MB | ✅ | `0x3A39` | DT overlay |
-| vbmeta | A | `vbmeta.img` | 4 KB | ✅ | `0xE9A1` | Verified boot |
-| vbmeta | B | (same file) | 4 KB | ✅ | — | Verified boot |
-| vbmeta_system | A | `vbmeta_system.img` | 4 KB | ✅ | `0x732F` | AVB system |
-| vbmeta_vendor | A | `vbmeta_vendor.img` | 4 KB | ✅ | `0xFFB5` | AVB vendor |
-| tee | A | `tee.img` | 2 MB | ✅ | `0xD627` | TrustZone |
-| scp | A | `scp.img` | 646 KB | ✅ | `0x3377` | Sensor proc |
-| sspm | A | `sspm.img` | 491 KB | ✅ | `0x0CBE` | Secure proc |
-| spmfw | A | `spmfw.img` | 48 KB | ✅ | `0x54AD` | Power mgmt |
-| md1img | A | `md1img.img` | 48 MB | ✅ | `0x62C8` | Modem |
-| super | — | `super.img` (EXTERNAL) | 5 GB | ❌ | `0x5454` | Dynamic parts |
-| userdata | — | `userdata.img` | 12 MB | ✅ | `0x06F2` | User data |
-| gz | A | `gz.img` | 2.7 MB | ✅ | `0x3897` | ? |
-| logo | — | `logo.bin` | 1.6 MB | ✅ | `0xCE9B` | Boot logo |
+| Partition | Slot | Factory File | MTK Dump File | Size | Factory CRC32 | Critical |
+|-----------|------|--------------|---------------|------|---------------|----------|
+| preloader | — | `preloader_k69v1_64_k419.bin` | — | 512 KB | `0xD738` | Bootloader |
+| pgpt | — | (GPT) | `gpt.bin` / `gpt_backup.bin` | 32 KB | — | Partition table |
+| proinfo | — | **MISSING** | `proinfo.bin` | 3 MB | — | **IMEI, MAC, SN** |
+| misc | — | (none) | `misc.bin` | 512 KB | — | Misc |
+| nvcfg | — | **MISSING** | `nvcfg.bin` | 32 MB | — | Modem config |
+| nvdata | — | **MISSING** | `nvdata.bin` | 64 MB | — | Modem data |
+| nvram | — | **MISSING** | `nvram.bin` | 64 MB | — | **Calibration** |
+| persist | — | **MISSING** | `persist.bin` | 48 MB | — | Sensor/Modem |
+| protect1 | — | **MISSING** | `protect1.bin` | 8 MB | — | DRM keys |
+| protect2 | — | **MISSING** | `protect2.bin` | 8.4 MB | — | DRM keys |
+| lk | A | `lk.img` | `lk_a.bin` | 1.1 MB | `0x90FD` | Little Kernel |
+| lk | B | `lk` | `lk_b.bin` | 4.7 MB | — | Little Kernel |
+| boot | A | `boot.img` | `boot_a.bin` | 32 MB | `0xB1FB` | Kernel |
+| boot | B | `boot-debug.img` | `boot_b.bin` | 32 MB | — | Kernel |
+| dtbo | A/B | `dtbo.img` | `dtbo_a.bin` / `dtbo_b.bin` | 8 MB | `0x3A39` | DT overlay |
+| vbmeta | A | `vbmeta.img` | `vbmeta_a.bin` | 4 KB | `0xE9A1` | Verified boot |
+| vbmeta | B | — | `vbmeta_b.bin` | 4 KB | — | Verified boot |
+| vbmeta_system | A | `vbmeta_system.img` | `vbmeta_system_a.bin` | 4 KB | `0x732F` | AVB system |
+| vbmeta_system | B | — | `vbmeta_system_b.bin` | 4 KB | — | AVB system |
+| vbmeta_vendor | A | `vbmeta_vendor.img` | `vbmeta_vendor_a.bin` | 4 KB | `0xFFB5` | AVB vendor |
+| vbmeta_vendor | B | — | `vbmeta_vendor_b.bin` | 4 KB | — | AVB vendor |
+| tee | A | `tee.img` | `tee_a.bin` | 2 MB | `0xD627` | TrustZone |
+| tee | B | — | `tee_b.bin` | 2 MB | — | TrustZone |
+| scp | A | `scp.img` | `scp_a.bin` | 646 KB | `0x3377` | Sensor proc |
+| scp | B | — | `scp_b.bin` | 646 KB | — | Sensor proc |
+| sspm | A | `sspm.img` | `sspm_a.bin` | 491 KB | `0x0CBE` | Secure proc |
+| sspm | B | — | `sspm_b.bin` | 491 KB | — | Secure proc |
+| spmfw | A | `spmfw.img` | `spmfw_a.bin` | 48 KB | `0x54AD` | Power mgmt |
+| spmfw | B | — | `spmfw_b.bin` | 48 KB | — | Power mgmt |
+| md1img | A | `md1img.img` | `md1img_a.bin` | 48 MB | `0x62C8` | Modem |
+| md1img | B | — | `md1img_b.bin` | 48 MB | — | Modem |
+| super | — | `super.img` (EXTERNAL) | `super.bin` (SKIPPED) | 5 GB | `0x5454` | Dynamic parts |
+| userdata | — | `userdata.img` (sparse) | `userdata.bin` (SKIPPED) | 12 MB | `0x06F2` | User data |
+| gz | A | `gz.img` | `gz_a.bin` | 2.7 MB | `0x3897` | ? |
+| gz | B | — | `gz_b.bin` | 2.7 MB | — | ? |
+| logo | — | `logo.bin` | `logo.bin` | 1.6 MB | `0xCE9B` | Boot logo |
+| vendor_boot | A | — | `vendor_boot_a.bin` | ~32 MB | — | Vendor boot |
+| vendor_boot | B | — | `vendor_boot_b.bin` | ~32 MB | — | Vendor boot |
+| init_boot | A | — | `init_boot_a.bin` | ~8 MB | — | Init boot |
+| init_boot | B | — | `init_boot_b.bin` | ~8 MB | — | Init boot |
+| md_udc | — | **MISSING** | `md_udc.bin` | 23 MB | — | Modem |
+| metadata | — | **MISSING** | `metadata.bin` | 32 MB | — | Metadata |
+| expdb | — | **MISSING** | `expdb.bin` | 20 MB | — | — |
+| boot_para | — | **MISSING** | `boot_para.bin` | 26 MB | — | — |
+| flashinfo | — | **MISSING** | `flashinfo.bin` | 16 MB | — | — |
+| frp | — | **MISSING** | `frp.bin` | 1 MB | — | FRP |
+| sec1 | — | **MISSING** | `sec1.bin` | 2 MB | — | Security |
+| seccfg | — | **MISSING** | `seccfg.bin` | 8 MB | — | Security config |
+| otp | — | **MISSING** | `otp.bin` | 44 MB | — | OTP |
+| gpt / sgpt | — | (GPT) | `gpt.bin` / `gpt_backup.bin` | — | — | GPT |
 
-**MISSING from factory dump (device-specific, need MTK client):**
-- `proinfo` (IMEI, WiFi MAC, BT MAC, Serial)
-- `nvram`, `nvdata`, `nvcfg` (Modem calibration)
-- `persist` (Sensor/Modem persistent data)
-- `protect1`, `protect2` (DRM/Widevine keys)
-- `md_udc`, `sec1`, `seccfg`, `frp` (Modem/Security)
+**Factory dump has 18 files covering ~19 partitions (A-slot mostly).**  
+**MTK client dump has 51 files covering ALL 52 scatter partitions** (except userdata/super skipped due to size).
 
 ---
 
 ## Checksums (CRC32 from Factory `Checksum.ini`)
 
-**Format:** CRC32 (hex) as provided by MediaTek SP Flash Tool v5.2052.00  
-**Scope:** A-slot partitions only (factory default). B-slot images (`boot-debug.img`, `lk`, etc.) have **no factory checksums**.
+**Format:** CRC32 (hex) from MediaTek SP Flash Tool v5.2052.00  
+**Scope:** A-slot partitions only. B-slot images have **no factory checksums**.
 
 ### Verification Commands
 
@@ -175,7 +236,7 @@ sha256sum boot.img
 # etc.
 ```
 
-**Note:** Only A-slot partitions have factory CRC32s. B-slot files (`boot-debug.img`, `lk` second file, etc.) must be verified by SHA256 against a known-good source.
+**Note:** Only A-slot partitions have factory CRC32s. B-slot files must be verified by SHA256 against a known-good source.
 
 ---
 
