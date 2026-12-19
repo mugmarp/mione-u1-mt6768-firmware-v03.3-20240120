@@ -17,7 +17,7 @@ auto                      vfat     /devices/platform/mt_usb*            flags=di
 /bootloader2              emmc     /dev/block/by-name/lk2               flags=display=bootloader2
 /misc                     emmc     /dev/block/by-name/misc              flags=display=misc
 /para                     emmc     /dev/block/by-name/para              flags=display=para
-/vendor_boot              emmc     /dev/block/by-name/vendor_boot       flags=display=vendor_boot
+/vendor_boot              emmc     /dev/block/by-name/vendor_boot       flags=display=vendor_boot;slotselect
 /boot                     emmc     /dev/block/by-name/boot              flags=display=boot;slotselect
 /vbmeta_vendor            emmc     /dev/block/by-name/vbmeta_vendor     flags=display=vbmeta_vendor;slotselect
 /vbmeta_system            emmc     /dev/block/by-name/vbmeta_system     flags=display=vbmeta_system;slotselect
@@ -36,6 +36,6 @@ auto                      vfat     /devices/platform/mt_usb*            flags=di
 /gz2                      emmc     /dev/block/by-name/gz2               flags=display=gz2
 /spmfw                    emmc     /dev/block/by-name/spmfw             flags=display=spmfw
 /boot_para                emmc     /dev/block/by-name/boot_para         flags=display=boot_para
-/dtbo                     emmc     /dev/block/by-name/dtbo              flags=display=dtbo
+/dtbo                     emmc     /dev/block/by-name/dtbo              flags=display=dtbo;slotselect
 /otp                      emmc     /dev/block/by-name/otp               flags=display=otp
-/vbmeta                   emmc     /dev/block/by-name/vbmeta            flags=display=vbmeta
+/vbmeta                   emmc     /dev/block/by-name/vbmeta            flags=display=vbmeta;slotselect
